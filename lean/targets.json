@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-105816-8603-FiveColorPackingOfTwoSaturatedSubcubicGraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Every finite, simple, undirected, $2$-saturated subcubic graph admits a $(1,2,2,2,2)$-packing coloring.",
+          "title": "Five-color packing of two-saturated subcubic graphs",
+          "value": "Asks whether every two-saturated subcubic graph can be partitioned into one independent set and four sets in each of which distinct vertices have graph distance greater than two."
+        },
+        "zh": {
+          "statement": "每个有限、简单、无向的 $2$-饱和次三次图都存在一个 $(1,2,2,2,2)$-填充染色。",
+          "title": "二饱和次三次图的五色填充染色",
+          "value": "询问每个二饱和次三次图的顶点能否划分为一个独立集和另外四个集合，且另外四个集合各自内部的不同顶点之间的图距离都大于二。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ayman El Zein",
+          "Maidoun Mortada"
+        ],
+        "locator": "Section Five, Conjecture Four, page twenty-seven. Definitions are in Section One, page two.",
+        "path": "README.md",
+        "prior_credit": "Ayman El Zein and Maidoun Mortada jointly proposed this conjecture in their 2026 preprint.",
+        "revision": "50eebdbc9347e4e46684921bf16b17760ab5c05f",
+        "sha256": "01b72285a072a3506c406b0be0fefae46d53f1099e5bc241ad49aedae85944aa"
+      },
+      "state": "preparing",
+      "target_digest": "136931074b6ae0f8f076e26c1466e11e589804dc28ed50ad2dd0503c688115f1"
+    }
+  }
 }
