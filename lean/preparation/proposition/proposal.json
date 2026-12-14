@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Every finite, simple, undirected, $2$-saturated subcubic graph admits a $(1,2,2,2,2)$-packing coloring.",
+      "id": "finite-simple-undirected",
+      "lean_fragment": "∀ (V : Type) [Fintype V] [DecidableEq V]\n      (G : SimpleGraph V) [DecidableRel G.Adj],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A graph $G$ is subcubic if $\\deg_G(v)\\le 3$ for every vertex $v$.",
+      "id": "subcubic",
+      "lean_fragment": "(∀ v : V, G.degree v ≤ 3) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is $2$-saturated if each vertex of degree $3$ has at most two neighbors of degree $3$.",
+      "id": "two-saturation",
+      "lean_fragment": "(∀ v : V, G.degree v = 3 →\n      ((G.neighborFinset v).filter (fun u => G.degree u = 3)).card ≤ 2) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A $(1,2,2,2,2)$-packing coloring assigns one of five distinct labels to each vertex.",
+      "id": "color-labels",
+      "lean_fragment": "∃ c : V → Fin 5,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Distinct vertices of the first color have graph distance greater than $1$. Distinct vertices of any one of the other four colors have graph distance greater than $2$. Color classes may be empty. Vertices in different connected components have distance $+\\infty$.",
+      "id": "same-color-distance",
+      "lean_fragment": "∀ u v : V, u ≠ v → c u = c v →\n      if c u = 0 then (1 : ℕ∞) < G.edist u v else (2 : ℕ∞) < G.edist u v",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9ed2b5dccd915029da3a3c767377a54deb31d58a",
+  "reading": {
+    "en": {
+      "contribution": "This registration expresses their conjecture as a universally quantified statement about finite simple graphs. Its conclusion gives a five-label vertex coloring whose separation conditions are checked separately for each label.",
+      "credit": "Ayman El Zein and Maidoun Mortada jointly proposed Conjecture Four in Section Five of arXiv:2603.25113v1, page twenty-seven.",
+      "motivation": "The authors study which packing sequences can be guaranteed when the adjacency of degree-three vertices is restricted. Their fourth conjecture asks whether one independent class and four classes with distance greater than two suffice throughout the two-saturated class.",
+      "statement": "Every finite, simple, undirected, $2$-saturated subcubic graph admits a $(1,2,2,2,2)$-packing coloring.",
+      "title": "Five-color packing of two-saturated subcubic graphs"
+    },
+    "zh": {
+      "contribution": "本题把该猜想登记为对有限简单图的全称命题，并用五个可区分的顶点标签分别规定同色顶点的距离。",
+      "credit": "Ayman El Zein 与 Maidoun Mortada 在 arXiv:2603.25113v1 第五节第二十七页共同提出猜想四。",
+      "motivation": "论文研究三度顶点之间的邻接受限时可以保证哪些填充染色序列。猜想四询问一个独立色类和四个类内距离大于二的色类能否覆盖每个二饱和次三次图的顶点。",
+      "statement": "每个有限、简单、无向的 $2$-饱和次三次图都存在一个 $(1,2,2,2,2)$-填充染色。",
+      "title": "二饱和次三次图的五色填充染色"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-105816-8603-FiveColorPackingOfTwoSaturatedSubcubicGraphs",
+  "review_scope": {
+    "boundary_cases": "The empty graph admits the empty labeling. Graphs of maximum degree two satisfy the saturation implication vacuously. Unused classes are allowed, and distance between disconnected vertices is infinite, so coloring separate components never produces a cross-component violation.",
+    "correspondence": {
+      "conclusion": "There exists a vertex labeling with five available labels. Distinct vertices sharing label zero must have distance greater than one, and distinct vertices sharing any one of labels one through four must have distance greater than two.",
+      "correspondence": "A coloring into the five indexed classes determines a function into Fin 5, and the inverse images of the five labels recover the classes. Taking the first paper index to Lean label zero preserves each of the five strict distance inequalities.",
+      "definitions": "Section One, page two, fixes finite simple undirected graphs, maximum degree at most three, the count of degree-three neighbors for saturation, and strict pairwise distance bounds within each indexed color class.",
+      "hypotheses": "The conjecture quantifies over every finite simple undirected graph whose vertex degrees are all at most three and whose degree-three vertices each have at most two degree-three neighbors.",
+      "reviewer": "site-review-BS9g7JXhLpOkSB-ioDMLHR-gtfkmYvjFKg1XByN6FT4",
+      "scope": "The unqualified conjecture on page twenty-seven covers all graphs satisfying the two degree conditions, including disconnected graphs and graphs with leaves. Page four lists the same sequence in the conjectured column of a local-girth row. Theorems Four and Five establish colorability with additional local-girth assumptions.",
+      "source_statement": "ArXiv:2603.25113v1, Section Five, Conjecture Four, page twenty-seven. “Every 2-saturated subcubic graph is (1, 2, 2, 2, 2)-packing colorable.”"
+    },
+    "dependencies": "The frozen statement imports Mathlib. Finite graph degree and neighborFinset implement the degree constraints, Fin 5 implements the five label indices, and SimpleGraph.edist gives shortest-path distance in the extended naturals.",
+    "domains": "The vertex type carries a Fintype instance. SimpleGraph gives symmetric, irreflexive adjacency. Decidable equality and adjacency can be furnished classically for any finite simple graph and allow Mathlib's finite degree and neighbor operations.",
+    "nonvacuity": "A triangle with one pendant leaf attached to each triangle vertex has three vertices of degree three, each with exactly two degree-three neighbors. It satisfies both hypotheses and exercises the saturation bound at equality.",
+    "preparer": "site-publication-9ed2b5dccd915029da3a3c767377a54deb31d58a",
+    "reviewer": "site-review-BS9g7JXhLpOkSB-ioDMLHR-gtfkmYvjFKg1XByN6FT4",
+    "source_sha256": "5f33f758e29f7cdede3da0d6d93d48bc32969d61286401c3fc2d3f5a858b1fe3",
+    "target_digest": "136931074b6ae0f8f076e26c1466e11e589804dc28ed50ad2dd0503c688115f1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ayman El Zein",
+      "Maidoun Mortada"
+    ],
+    "locator": "Section Five, Conjecture Four, page twenty-seven. Definitions are in Section One, page two.",
+    "path": "README.md",
+    "prior_credit": "Ayman El Zein and Maidoun Mortada jointly proposed this conjecture in their 2026 preprint.",
+    "revision": "9ed2b5dccd915029da3a3c767377a54deb31d58a",
+    "sha256": "5f33f758e29f7cdede3da0d6d93d48bc32969d61286401c3fc2d3f5a858b1fe3"
+  },
+  "source_digest": "5f33f758e29f7cdede3da0d6d93d48bc32969d61286401c3fc2d3f5a858b1fe3",
+  "sources": {
+    "README.md": {
+      "sha256": "5f33f758e29f7cdede3da0d6d93d48bc32969d61286401c3fc2d3f5a858b1fe3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V]\n      (G : SimpleGraph V) [DecidableRel G.Adj],\n    (∀ v : V, G.degree v ≤ 3) →\n    (∀ v : V, G.degree v = 3 →\n      ((G.neighborFinset v).filter (fun u => G.degree u = 3)).card ≤ 2) →\n    ∃ c : V → Fin 5, ∀ u v : V, u ≠ v → c u = c v →\n      if c u = 0 then (1 : ℕ∞) < G.edist u v else (2 : ℕ∞) < G.edist u v\n",
+    "state": "preparing",
+    "target_digest": "136931074b6ae0f8f076e26c1466e11e589804dc28ed50ad2dd0503c688115f1"
+  },
+  "target_id": "proposition"
+}
