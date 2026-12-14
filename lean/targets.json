@@ -24,6 +24,30 @@
           "value": "询问每个二饱和次三次图的顶点能否划分为一个独立集和另外四个集合，且另外四个集合各自内部的不同顶点之间的图距离都大于二。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty graph admits the empty labeling. Graphs of maximum degree two satisfy the saturation implication vacuously. Unused classes are allowed, and distance between disconnected vertices is infinite, so coloring separate components never produces a cross-component violation.",
+        "correspondence": {
+          "conclusion": "There exists a vertex labeling with five available labels. Distinct vertices sharing label zero must have distance greater than one, and distinct vertices sharing any one of labels one through four must have distance greater than two.",
+          "correspondence": "A coloring into the five indexed classes determines a function into Fin 5, and the inverse images of the five labels recover the classes. Taking the first paper index to Lean label zero preserves each of the five strict distance inequalities.",
+          "definitions": "Section One, page two, fixes finite simple undirected graphs, maximum degree at most three, the count of degree-three neighbors for saturation, and strict pairwise distance bounds within each indexed color class.",
+          "hypotheses": "The conjecture quantifies over every finite simple undirected graph whose vertex degrees are all at most three and whose degree-three vertices each have at most two degree-three neighbors.",
+          "reviewer": "site-review-BS9g7JXhLpOkSB-ioDMLHR-gtfkmYvjFKg1XByN6FT4",
+          "scope": "The unqualified conjecture on page twenty-seven covers all graphs satisfying the two degree conditions, including disconnected graphs and graphs with leaves. Page four lists the same sequence in the conjectured column of a local-girth row. Theorems Four and Five establish colorability with additional local-girth assumptions.",
+          "source_statement": "ArXiv:2603.25113v1, Section Five, Conjecture Four, page twenty-seven. “Every 2-saturated subcubic graph is (1, 2, 2, 2, 2)-packing colorable.”"
+        },
+        "dependencies": "The frozen statement imports Mathlib. Finite graph degree and neighborFinset implement the degree constraints, Fin 5 implements the five label indices, and SimpleGraph.edist gives shortest-path distance in the extended naturals.",
+        "domains": "The vertex type carries a Fintype instance. SimpleGraph gives symmetric, irreflexive adjacency. Decidable equality and adjacency can be furnished classically for any finite simple graph and allow Mathlib's finite degree and neighbor operations.",
+        "evidence": {
+          "audit_sha256": "d68a082975fa2b8624acbf75e21a47f416e3ff1c50e447c2daeb2799d8fdca09",
+          "owner_pull_request": 1,
+          "proposal_sha256": "541b51771061deedafddafcd977e3b055a2960d910d89615027ab4a0a0239a91"
+        },
+        "nonvacuity": "A triangle with one pendant leaf attached to each triangle vertex has three vertices of degree three, each with exactly two degree-three neighbors. It satisfies both hypotheses and exercises the saturation bound at equality.",
+        "preparer": "site-publication-9ed2b5dccd915029da3a3c767377a54deb31d58a",
+        "reviewer": "site-review-BS9g7JXhLpOkSB-ioDMLHR-gtfkmYvjFKg1XByN6FT4",
+        "source_sha256": "5f33f758e29f7cdede3da0d6d93d48bc32969d61286401c3fc2d3f5a858b1fe3",
+        "target_digest": "136931074b6ae0f8f076e26c1466e11e589804dc28ed50ad2dd0503c688115f1"
+      },
       "source": {
         "authors": [
           "Ayman El Zein",
@@ -35,7 +59,7 @@
         "revision": "9ed2b5dccd915029da3a3c767377a54deb31d58a",
         "sha256": "5f33f758e29f7cdede3da0d6d93d48bc32969d61286401c3fc2d3f5a858b1fe3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "136931074b6ae0f8f076e26c1466e11e589804dc28ed50ad2dd0503c688115f1"
     }
   }
