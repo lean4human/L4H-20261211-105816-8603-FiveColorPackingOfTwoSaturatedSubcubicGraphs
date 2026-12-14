@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The binder admits the empty vertex type, isolated vertices, and graphs with multiple connected components.",
+      "clause": "finite-simple-undirected",
+      "conclusion": "The coloring existence assertion is required for each graph in this domain satisfying both degree conditions.",
+      "definitions": "A SimpleGraph has symmetric and irreflexive adjacency, encoding undirected edges without loops or multiplicity.",
+      "dependencies": "Fintype enumerates vertices, and decidable equality and adjacency supply the finite graph operations.",
+      "hypotheses": "Section One restricts the paper's whole graph domain to finite, simple, undirected graphs.",
+      "nonvacuity": "The single-edge graph is a finite simple undirected graph with both vertices of degree one.",
+      "quantifiers": "The universal binder ranges over a finite vertex type and every simple graph on that type.",
+      "scope_and_credit": "The graph conventions come from the two authors' first arXiv version, Section One, printed page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree three itself is permitted, as are degree zero, degree one, and degree two.",
+      "clause": "subcubic",
+      "conclusion": "Subcubicity qualifies the graph on which the packing coloring must exist.",
+      "definitions": "Mathlib's degree counts the neighbors of a vertex in the finite graph.",
+      "dependencies": "The finite graph and decidable adjacency give the size of each vertex's neighbor set.",
+      "hypotheses": "The paper's maximum degree at most three is equivalent to the pointwise upper bound in the target.",
+      "nonvacuity": "The center of a three-leaf star attains degree three while all leaves satisfy the degree bound.",
+      "quantifiers": "The degree upper bound is applied to every vertex of the graph, across all components.",
+      "scope_and_credit": "The maximum-degree convention is defined on page two and used in the numbered fourth conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The defining sentence includes a degree-three vertex adjacent to a leaf. The following claim about degree-two neighbors requires a further degree assumption, as a three-leaf star illustrates.",
+      "clause": "two-saturation",
+      "conclusion": "Together the two degree antecedents specify precisely the graphs eligible for the five-label conclusion.",
+      "definitions": "Filtering the neighbor set by degree exactly three counts the vertices specified in the paper's saturation definition.",
+      "dependencies": "neighborFinset, Finset.filter, and Finset.card compute the count using decidable adjacency and degree equality.",
+      "hypotheses": "The upper bound of two applies to the filtered neighbor set of each degree-three vertex.",
+      "nonvacuity": "A triangle with one leaf at each of its vertices attains the bound of two degree-three neighbors at every degree-three vertex.",
+      "quantifiers": "Every vertex is checked, with the cardinality constraint imposed when that vertex has degree three.",
+      "scope_and_credit": "The first saturation definition on page two and the version-one abstract both use the count of degree-three neighbors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A function need not use every label, which permits empty color classes and graphs with fewer than five vertices.",
+      "clause": "color-labels",
+      "conclusion": "The label set has one index for the first class and four distinct indices for the four remaining classes.",
+      "definitions": "The five fibers of a map into Fin 5 are the five indexed color classes of the paper.",
+      "dependencies": "Fin 5 provides the five distinguishable indices, with zero corresponding to the first entry of the sequence.",
+      "hypotheses": "The graph's degree and saturation conditions precede the coloring existential.",
+      "nonvacuity": "On a graph with two adjacent vertices, assigning different labels meets the labeling and separation conditions.",
+      "quantifiers": "For each eligible graph there exists one function assigning a label to every vertex.",
+      "scope_and_credit": "The paper defines indexed classes on page two and specifies the five entries in Conjecture Four on page twenty-seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Distance equal to the applicable threshold fails the strict test. Infinite distance exceeds both thresholds, and coincident vertices are excluded by the distinctness guard.",
+      "clause": "same-color-distance",
+      "conclusion": "The zero label gives an independent class, and each of the four other labels gives a class whose distinct vertices have no path of length one or two between them.",
+      "definitions": "SimpleGraph.edist is shortest-path distance with infinity for disconnected pairs. The two branches require distance strictly greater than one and strictly greater than two, respectively.",
+      "dependencies": "The comparison is in the extended naturals. The if expression dispatches on Fin 5 equality, leaving its four nonzero indices with the same threshold.",
+      "hypotheses": "The pairwise test assumes distinct vertices and equality of labels after selecting the coloring.",
+      "nonvacuity": "In a three-vertex path, the two endpoints at distance two may share the first label. Sharing any one of the other four labels would fail its test.",
+      "quantifiers": "The implication tests every pair of distinct vertices with the same label.",
+      "scope_and_credit": "The strict pairwise inequality is the authors' definition on page two, with the thresholds taken from their fourth conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "541b51771061deedafddafcd977e3b055a2960d910d89615027ab4a0a0239a91",
+  "repository": "lean4human/L4H-20261211-105816-8603-FiveColorPackingOfTwoSaturatedSubcubicGraphs",
+  "reviewer_operation": "site-review-BS9g7JXhLpOkSB-ioDMLHR-gtfkmYvjFKg1XByN6FT4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The numbered conjecture on page twenty-seven and the explicit definitions on page two give precisely the two degree hypotheses and five class conditions in the target. Each eligible paper graph can be represented by a finite vertex type with symmetric irreflexive adjacency. Passing between its indexed color classes and the fibers of the Lean labeling preserves every condition in both directions. The paper's saturation definition counts degree-three neighbors directly, as does the target.",
+  "source_digest": "5f33f758e29f7cdede3da0d6d93d48bc32969d61286401c3fc2d3f5a858b1fe3",
+  "target_id": "proposition"
+}
