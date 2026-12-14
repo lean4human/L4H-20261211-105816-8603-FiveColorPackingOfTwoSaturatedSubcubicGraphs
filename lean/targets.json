@@ -32,8 +32,8 @@
         "locator": "Section Five, Conjecture Four, page twenty-seven. Definitions are in Section One, page two.",
         "path": "README.md",
         "prior_credit": "Ayman El Zein and Maidoun Mortada jointly proposed this conjecture in their 2026 preprint.",
-        "revision": "50eebdbc9347e4e46684921bf16b17760ab5c05f",
-        "sha256": "01b72285a072a3506c406b0be0fefae46d53f1099e5bc241ad49aedae85944aa"
+        "revision": "9ed2b5dccd915029da3a3c767377a54deb31d58a",
+        "sha256": "5f33f758e29f7cdede3da0d6d93d48bc32969d61286401c3fc2d3f5a858b1fe3"
       },
       "state": "preparing",
       "target_digest": "136931074b6ae0f8f076e26c1466e11e589804dc28ed50ad2dd0503c688115f1"
